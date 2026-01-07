@@ -1,0 +1,35 @@
+# Rust
+/target/
+Cargo.lock
+**/*.rs.bk
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Cache
+/cache/*.csv
+!/cache/.gitkeep
+
+# Logs
+/logs/*.log
+!/logs/.gitkeep
+
+# Foundry
+/contracts/out/
+/contracts/cache/
+/contracts/lib/
+/contracts/broadcast/
+
+# Node
+node_modules/
