@@ -1,6 +1,30 @@
 # 🚀 Getting Started - The Fastest Path
 
+**Framework Version:** 0.1.0
+**Target Use:** Production MEV trading for profit maximization
 **Last Updated:** 2026-01-08
+
+---
+
+## ⚠️ **IMPORTANT: Framework for Profitable Trading**
+
+This is a **production-grade framework** with complete architecture designed for **profitable MEV extraction**.
+
+**Production-Ready:**
+- ✅ Multi-chain architecture
+- ✅ Smart contracts (gas-optimized)
+- ✅ Configuration system
+- ✅ Documentation
+
+**Requires Implementation for Profitability:**
+- ⏳ Strategy logic (copy from solidquant/sandooo or build custom)
+- ⏳ Testing and optimization
+
+**Path to Profit:**
+1. Implement strategies
+2. Test on testnet
+3. Deploy with appropriate capital
+4. Monitor and optimize
 
 ---
 
@@ -15,12 +39,13 @@ cd /Users/jameslo-aa/mev-build
 # 2. Read security audit (MANDATORY - 15 min)
 open claude/SECURITY-AUDIT.md
 
-# 3. Run setup verification
-./setup.sh
+# 3. Verify prerequisites
+cargo --version && forge --version
+# If missing, install: https://rustup.rs/ and https://getfoundry.sh/
 
 # 4. Configure environment
 cp .env.example .env
-nano .env  # Add your RPC & private key
+nano .env  # Add your RPC & private key (see CONFIGURATION-GUIDE.md)
 chmod 600 .env
 
 # 5. Test contracts (requires Foundry)
@@ -32,10 +57,10 @@ forge test --fork-url <your-rpc-url> -vv
 cd ..
 # Follow STEP-BY-STEP-GUIDE.md Section 4
 
-# 7. Test in debug mode
+# 7. Test in debug mode (safe - no real transactions)
 DEBUG=true cargo run
 
-# 8. When ready, deploy
+# 8. When ready, deploy to production
 # Follow STEP-BY-STEP-GUIDE.md Section 3 & 7
 ```
 
@@ -62,16 +87,21 @@ open claude/03-PROJECT-STRUCTURE.md  # 1 hour
 ```bash
 # 1. Install prerequisites
 # Rust: https://rustup.rs/
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
 # Foundry: https://getfoundry.sh/
+curl -L https://foundry.paradigm.xyz | bash && foundryup
 
-# 2. Run interactive setup
-./quickstart.sh
+# Verify installations
+cargo --version  # Should show: cargo 1.75.0 or higher
+forge --version  # Should show: forge 0.2.0 or higher
 
-# 3. Configure environment
-# Edit .env with your settings
-# Get RPC from Alchemy/Infura if no local node
+# 2. Configure environment
+cp .env.example .env
+# Edit .env with your settings (see CONFIGURATION-GUIDE.md for detailed instructions)
+# Get RPC from QuickNode (recommended) or Alchemy/Infura if no local node
 
-# 4. Read implementation guide
+# 3. Read implementation guide
 open claude/STEP-BY-STEP-GUIDE.md
 ```
 
@@ -175,8 +205,9 @@ DEBUG=false cargo run --release
 ### Required Resources
 
 - [ ] Ethereum RPC endpoint
-  - Local: Run Geth node
-  - Remote: Alchemy, Infura, QuickNode
+  - **Recommended:** QuickNode (see `QUICKNODE-INTEGRATION.md`)
+  - Alternative: Local Geth node (requires 2TB+ storage)
+  - Alternative: Alchemy, Infura (may have higher latency)
 
 - [ ] Test wallet with small ETH
   - NOT your main wallet
@@ -252,37 +283,41 @@ USE_ALERT=false
 
 ```bash
 # 1. Verify prerequisites
-cargo --version && forge --version
+cargo --version  # Should show: cargo 1.75.0+
+forge --version  # Should show: forge 0.2.0+
 
 # 2. Verify .env configured
 grep -v "^#" .env | grep -v "^$"
+# Should show your actual values (not 0x000...)
 
 # 3. Verify .env secured
-ls -la .env  # Should show: -rw-------
+ls -la .env  # Should show: -rw------- (600 permissions)
 
 # 4. Verify gitignore works
 git check-ignore .env  # Should output: .env
 
 # 5. Verify documentation exists
-ls claude/*.md  # Should list 9 files
+ls claude/*.md | wc -l  # Should show: 20 (or more)
 
 # 6. Verify contracts compile
 cd contracts && forge build
+# Should complete without errors
 
-# 7. Run setup script
-./setup.sh
+# 7. Verify Rust code compiles
+cd .. && cargo check
+# Should complete (may show warnings about unused code - that's expected for framework)
 ```
 
 ### Expected Output
 
-All checks should show ✓ (green checkmarks):
-- ✓ Rust installed
-- ✓ Foundry installed
+All checks should pass:
+- ✓ Rust installed (1.75.0 or higher)
+- ✓ Foundry installed (0.2.0 or higher)
 - ✓ .env secured (600 permissions)
 - ✓ .env gitignored
-- ✓ No suspicious addresses
-- ✓ Documentation complete
-- ✓ Contracts compile
+- ✓ Documentation complete (20+ files)
+- ✓ Contracts compile successfully
+- ✓ Rust code compiles (warnings OK for framework stubs)
 
 ---
 
@@ -393,7 +428,7 @@ cargo check
 2. **Regular audits**
    ```bash
    cargo audit
-   ./setup.sh
+   # Note: setup.sh removed - use verification commands above instead
    ```
 
 3. **Backup strategy**
@@ -408,31 +443,31 @@ cargo check
 ## 🚀 Next Steps
 
 **Right Now:**
-1. Read `claude/SECURITY-AUDIT.md` (15 min)
-2. Run `./quickstart.sh` (10 min)
+1. Read `claude/SECURITY-AUDIT.md` (15 min - MANDATORY)
+2. Verify prerequisites installed (cargo --version && forge --version)
 3. Choose your learning path above
 
 **This Week:**
-1. Complete setup and configuration
-2. Test smart contracts
-3. Understand architecture
+1. Complete setup and configuration (see detailed .env.example)
+2. Test smart contracts on testnet
+3. Understand architecture thoroughly
 
 **This Month:**
-1. Implement bot
-2. Test thoroughly
-3. Deploy cautiously
+1. Implement strategy logic (copy from solidquant/sandooo or build yourself)
+2. Test thoroughly in debug mode (100+ blocks)
+3. Deploy cautiously to production
 4. Monitor closely
 
 ---
 
-**Ready?** Start with: `./quickstart.sh`
+**Ready?** Start with: `open claude/SECURITY-AUDIT.md`
 
-**Questions?** Check: `claude/INDEX.md`
+**Questions?** Check: `claude/INDEX.md` for navigation
 
-**Security?** Read: `claude/SECURITY-AUDIT.md`
+**Configuration help?** See: Detailed comments in .env.example
 
 ---
 
 **Last Updated:** 2026-01-08
 **Framework Version:** 0.1.0
-**Status:** ✅ Ready for Development
+**Status:** ✅ Framework Ready | ⏳ Strategy Implementation Required

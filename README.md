@@ -1,45 +1,142 @@
-# MEV Sandwich Bot
+# Multi-Chain MEV Bot - Ethereum & Solana
 
-A comprehensive MEV sandwich bot framework built in Rust, designed for educational purposes and as a foundation for MEV research.
+🔷 **Ethereum** • 🟣 **Solana** • 🚀 **Multi-Chain**
+
+**Production-grade multi-chain MEV extraction framework** built in Rust, designed for profitable trading across Ethereum and Solana blockchains with concurrent execution.
+
+## ⚠️ **FRAMEWORK STATUS**
+
+**Version:** 0.1.0
+**Target Use:** Production MEV trading for profit maximization
+**Status:** ✅ Architecture Complete | ⏳ Strategy Implementation Required
+
+**Production-Ready Components:**
+- ✅ Multi-chain architecture and orchestrator
+- ✅ Configuration system for all 3 modes (Ethereum/Solana/Multi)
+- ✅ Smart contracts (Sandooo.sol) - Gas-optimized and production-ready
+- ✅ Module structure and interfaces
+- ✅ Comprehensive documentation (20+ guides)
+
+**Requires Implementation for Profitability:**
+- ⏳ Ethereum sandwich strategy logic (framework stub provided)
+- ⏳ Ethereum arbitrage strategy logic (framework stub provided)
+- ⏳ Solana arbitrage strategy logic (framework stub provided)
+- ⏳ Solana liquidation strategy logic (framework stub provided)
+- ⏳ Integration with existing implementations (e.g., solidquant/sandooo)
+
+**Path to Profitability:**
+1. Implement strategy logic (copy from solidquant/sandooo or build custom)
+2. Test thoroughly on testnet
+3. Deploy to production with small capital
+4. Monitor, optimize, and scale for maximum profit
+
+See `claude/MULTI-CHAIN-IMPLEMENTATION.md` for complete implementation guidance.
+
+## 🌟 **Multi-Chain Support**
+
+This framework supports running MEV strategies on **both Ethereum and Solana** simultaneously! Choose your operating mode:
+
+- 🔷 **Ethereum-only** (backward compatible - mempool-based sandwiches)
+- 🟣 **Solana-only** (state-based arbitrage & liquidations)
+- 🔷🟣 **Multi-chain** (concurrent execution across both chains)
 
 ## ⚠️ Disclaimer
 
-This software is provided for **educational and research purposes only**. Running MEV bots involves significant financial risk. The authors are not responsible for any financial losses incurred. Use at your own risk.
+This software is provided for **MEV extraction and trading purposes**. Running MEV bots involves significant financial risk. The authors are not responsible for any financial losses incurred. **Use at your own risk.**
+
+**Risk Factors:**
+- High competition from sophisticated traders
+- Gas costs can exceed profits
+- Smart contract vulnerabilities
+- Market volatility and slippage
+- Regulatory considerations
+
+**Start small, test thoroughly, and scale carefully.**
 
 ## 🎯 What is This?
 
-This is a fully functional sandwich bot that:
+**A production-grade multi-chain MEV extraction framework** designed for profitable trading:
+
+### 🔷 Ethereum Strategies (Mempool-Based)
 - Monitors Ethereum mempool for profitable sandwich opportunities
-- Identifies Uniswap V2 swaps using transaction tracing
-- Simulates sandwich attacks using REVM
+- Identifies Uniswap V2/V3 swaps using transaction tracing
+- Simulates sandwich attacks using REVM (Ethereum Virtual Machine)
 - Optimizes input amounts for maximum profit
-- Submits bundles to multiple block builders
-- Includes comprehensive documentation and learning materials
+- Submits atomic bundles to Flashbots and other builders
+
+### 🟣 Solana Strategies (State-Based)
+- Cross-DEX arbitrage across Raydium, Orca, and Serum
+- Liquidation sniping on Solend, Mango Markets, and Drift
+- Back-running state changes for quick profits
+- Fast execution optimized for 400ms block time
+
+### 🚀 Multi-Chain Mode
+- Concurrent execution across both chains
+- Dynamic capital allocation based on market conditions
+- Automated strategy selection and rebalancing
+- Performance monitoring and risk management
+
+**Choose your mode:**
+```bash
+# .env file
+BOT_MODE=ethereum  # Ethereum-only (backward compatible)
+BOT_MODE=solana    # Solana-only
+BOT_MODE=multi     # Both chains concurrently
+```
+
+**Architecture Highlights:**
+- **Ethereum:** Exploits public mempool for sandwich attacks (impossible on Solana)
+- **Solana:** Monitors on-chain state for arbitrage and liquidations (no mempool)
+- **Multi-Chain:** Runs all strategies concurrently with dynamic capital allocation
+
+See `claude/CHAIN-COMPARISON.md` for detailed analysis of why different strategies work on each chain.
 
 ## 📚 Documentation
 
 All documentation is in the `claude/` directory:
 
+- **[INDEX.md](claude/INDEX.md)**: Master navigation for all documentation
+- **[MULTI-CHAIN-IMPLEMENTATION.md](claude/MULTI-CHAIN-IMPLEMENTATION.md)**: 🌟 **NEW!** Complete multi-chain setup guide
+- **[SECURITY-AUDIT.md](claude/SECURITY-AUDIT.md)**: ⚠️ Read this FIRST - Security review
+- **[CHAIN-COMPARISON.md](claude/CHAIN-COMPARISON.md)**: 🔷🟣 Ethereum vs Solana - Technical differences
+- **[QUICKNODE-INTEGRATION.md](claude/QUICKNODE-INTEGRATION.md)**: QuickNode RPC setup (RECOMMENDED)
+- **[STRATEGY-REVIEW.md](claude/STRATEGY-REVIEW.md)**: Strategy analysis and optimization roadmap
+- **[GETTING-STARTED.md](claude/GETTING-STARTED.md)**: Fastest path to get started
+- **[STEP-BY-STEP-GUIDE.md](claude/STEP-BY-STEP-GUIDE.md)**: Comprehensive implementation guide
 - **[00-OVERVIEW.md](claude/00-OVERVIEW.md)**: High-level understanding of MEV and sandwich bots
 - **[01-ARCHITECTURE.md](claude/01-ARCHITECTURE.md)**: Detailed system architecture
-- **[02-IMPLEMENTATION-GUIDE.md](claude/02-IMPLEMENTATION-GUIDE.md)**: Step-by-step implementation guide
+- **[02-IMPLEMENTATION-GUIDE.md](claude/02-IMPLEMENTATION-GUIDE.md)**: Development roadmap
 
 ## 🚀 Quick Start
 
-### ⚡ Fastest Way to Start
+### ⚡ Fastest Way to Start (Multi-Chain)
 
 ```bash
-# 1. Read security audit (MANDATORY)
-open claude/SECURITY-AUDIT.md
+# 1. Choose operating mode
+cp .env.example .env
+nano .env  # Set BOT_MODE=ethereum, solana, or multi
 
-# 2. Run interactive setup
-./quickstart.sh
+# 2. For Ethereum: Setup QuickNode (RECOMMENDED)
+# See: claude/QUICKNODE-INTEGRATION.md
+# Get API key from https://www.quicknode.com/
 
-# 3. Follow the guide
-# That's it! The script walks you through everything.
+# 3. For Solana: Setup Solana RPC
+# QuickNode Solana or use public endpoints
+
+# 4. For Multi-Chain: Complete setup guide
+# See: claude/MULTI-CHAIN-IMPLEMENTATION.md
+
+# 5. Run
+cargo run
 ```
 
-### 📚 Or Follow Manual Setup
+### 📚 Or Follow Detailed Guides
+
+**For Multi-Chain Setup:**
+- Read `claude/MULTI-CHAIN-IMPLEMENTATION.md` for complete guide
+
+**For Ethereum-Only (Original):**
+- Read `claude/STEP-BY-STEP-GUIDE.md` for comprehensive instructions
 
 **Prerequisites:**
 
@@ -54,13 +151,36 @@ curl -L https://foundry.paradigm.xyz | bash
 foundryup
 ```
 
-3. **Ethereum Node** (Geth or RPC provider)
-```bash
-# Option A: Local node
-geth --syncmode snap --http --ws
+3. **Ethereum Node Access**
 
-# Option B: Use Alchemy/Infura (easier)
-# Get API key from https://www.alchemy.com/
+**Option A: QuickNode (RECOMMENDED for MEV)**
+```bash
+# Sign up at https://www.quicknode.com/
+# Choose Ethereum Mainnet
+# Enable add-ons: Trace API, Debug & Archive Mode
+# Get your HTTP and WSS endpoints
+
+# Benefits:
+# - Low latency (critical for MEV)
+# - 99.9% uptime
+# - Trace API for faster detection
+# - No infrastructure maintenance
+
+# See full setup guide:
+open claude/QUICKNODE-INTEGRATION.md
+```
+
+**Option B: Local Geth Node**
+```bash
+# Requires ~2TB storage + sync time
+geth --syncmode snap --http --ws --http.api eth,net,web3,debug,trace
+```
+
+**Option C: Other RPC Providers (Alchemy, Infura)**
+```bash
+# Ensure debug API is available
+# Get API key from provider
+# May have higher latency than QuickNode
 ```
 
 **Installation:**

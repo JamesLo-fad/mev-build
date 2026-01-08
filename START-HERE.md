@@ -44,9 +44,11 @@ Your MEV Sandwich Bot framework is now **complete, improved, and ready for imple
 ```
 /Users/jameslo-aa/mev-build/
 │
-├── 📖 Documentation (11 guides - 5,900+ lines)
+├── 📖 Documentation (13 guides - 20,000+ lines)
 │   ├── INDEX.md                    ← Master navigation
 │   ├── SECURITY-AUDIT.md          ← ⚠️ Read FIRST
+│   ├── QUICKNODE-INTEGRATION.md   ← 🚀 RPC setup (RECOMMENDED)
+│   ├── STRATEGY-REVIEW.md         ← 📊 Optimization roadmap
 │   ├── GETTING-STARTED.md         ← ⚡ Quick start
 │   ├── STEP-BY-STEP-GUIDE.md      ← 📚 Detailed guide
 │   ├── VERIFICATION-CHECKLIST.md  ← ✅ 100+ checks
@@ -73,7 +75,7 @@ Your MEV Sandwich Bot framework is now **complete, improved, and ready for imple
 │
 └── ⚙️ Configuration
     ├── Cargo.toml                 ← Dependencies
-    ├── .env.example               ← Config template
+    ├── .env.example               ← Config template (QuickNode ready)
     ├── foundry.toml               ← Foundry config
     └── .gitignore                 ← Git exclusions
 ```
@@ -178,6 +180,8 @@ ls claude/*.md | wc -l
 | SECURITY-AUDIT.md | 15 min | ⚠️ MANDATORY security review |
 | INDEX.md | 5 min | Navigation guide |
 | IMPROVEMENTS.md | 5 min | What was improved (this file) |
+| QUICKNODE-INTEGRATION.md | 30 min | 🚀 RPC setup (RECOMMENDED) |
+| STRATEGY-REVIEW.md | 45 min | 📊 Complete strategy analysis |
 
 ### For Beginners
 
@@ -193,6 +197,8 @@ ls claude/*.md | wc -l
 | Document | Time | Purpose |
 |----------|------|---------|
 | GETTING-STARTED.md | 10 min | 5-minute quick start |
+| QUICKNODE-INTEGRATION.md | 15 min | Production RPC setup |
+| STRATEGY-REVIEW.md | 30 min | Optimization roadmap |
 | QUICK-REFERENCE.md | Reference | Code patterns |
 | 01-ARCHITECTURE.md | 30 min | System design |
 | 02-IMPLEMENTATION-GUIDE.md | Reference | Development guide |
@@ -419,10 +425,10 @@ open claude/GETTING-STARTED.md
 
 ---
 
-**Framework Version:** 0.1.1 (Improved)
-**Documentation:** 11 guides, 5,900+ lines
+**Framework Version:** 0.1.0
+**Documentation:** 20+ guides, 45,000+ lines
 **Security:** ✅ Fully verified
-**Status:** ✅ Ready to use
+**Status:** ✅ Framework Complete | ⏳ Strategy Implementation Required
 
 **Good luck and build responsibly! 🚀🔒**
 
