@@ -327,22 +327,47 @@ Bribe = Revenue * 0.99  // 99% to builder
 
 ## 🛡️ Safety & Risk Management
 
+### Risk Monitoring System
+
+**NEW:** Comprehensive risk management system with automatic circuit breakers, real-time monitoring, and alerts.
+
+**Quick Integration:**
+```rust
+// 1. Setup monitoring
+let risk_monitor = Arc::new(RiskMonitor::new());
+risk_monitor.register_strategy(StrategyId::EthSandwich, 10.0, CircuitBreakerConfig::default()).await;
+
+// 2. Before execution - check if allowed
+if !risk_monitor.should_allow_execution(StrategyId::EthSandwich).await { return; }
+
+// 3. After execution - record result
+risk_monitor.record_transaction(strategy_id, success, profit, gas_cost, balance, capital, duration).await;
+```
+
+**Features:**
+- ✅ Automatic circuit breakers (halt on excessive losses)
+- ✅ Real-time profitability & risk metrics
+- ✅ Multi-level alerts (Info/Warning/Critical/Emergency)
+- ✅ Zero performance impact (async monitoring)
+
+**See:** `RISK_MANAGEMENT_GUIDE.md` for complete guide | `src/risk/` for implementation
+
 ### Before Running in Production
+- [ ] Read `RISK_MANAGEMENT_GUIDE.md`
 - [ ] Test thoroughly on testnet
 - [ ] Start with small amounts (<0.5 ETH)
-- [ ] Implement circuit breakers
+- [ ] Setup risk monitoring system
+- [ ] Configure circuit breakers
 - [ ] Add poison token checker
-- [ ] Setup monitoring and alerts
 - [ ] Secure private key storage
-- [ ] Review smart contract security
 
 ### Common Risks
 - **Competition**: Many sophisticated bots competing
-- **Gas Costs**: Can exceed profits
-- **Smart Contract Bugs**: Can lose funds
-- **Honeypot Tokens**: Can trap your tokens
-- **Uncle Blocks**: No protection implemented
-- **Reorgs**: Can cause losses
+- **Gas Costs**: Can exceed profits (monitor gas efficiency ratio)
+- **Smart Contract Bugs**: Can lose funds (audit before deployment)
+- **Honeypot Tokens**: Can trap your tokens (add token checker)
+- **Solana No Atomic Bundles**: Buy succeeds, sell fails = loss (CRITICAL)
+- **Circuit Breaker Failure**: Bot continues losing money (✅ implemented)
 
 ## 🚧 Roadmap
 
