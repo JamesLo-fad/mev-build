@@ -70,7 +70,7 @@ pub enum SolanaDEX {
 }
 
 /// Solana lending protocol identifiers
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, Eq, Hash, PartialEq)]
 pub enum LendingProtocol {
     Solend,
     MangoMarkets,

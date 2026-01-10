@@ -230,18 +230,58 @@ async fn run_ethereum_only() -> Result<()> {
 
     // Recreate WebSocket provider for backward compatibility
     let ws = Ws::connect(&config.wss_url).await?;
-    let eth_provider = Arc::new(Provider::new(ws));
+    let eth_ws_provider = Arc::new(Provider::new(ws));
 
-    let (event_sender, _) = broadcast::channel(512);
+    // Create HTTP provider for simulations
+    let eth_http_provider = Arc::new(Provider::try_from(&config.https_url)?);
+
+    // Create Flashbots bundle builder
+    use ethers::signers::{LocalWallet, Signer};
+    use mev_sandwich_bot::common::execution::BundleBuilder;
+
+    let wallet: LocalWallet = config.private_key
+        .as_ref()
+        .context("PRIVATE_KEY not set")?
+        .parse()?;
+
+    // Use same wallet as identity key if not specified
+    let identity_key: LocalWallet = std::env::var("FLASHBOTS_IDENTITY_KEY")
+        .ok()
+        .and_then(|k| k.parse().ok())
+        .unwrap_or_else(|| wallet.clone());
+
+    let flashbots_enabled = config.flashbots_enabled;
+
+    let bundle_builder = Arc::new(
+        BundleBuilder::new(
+            eth_http_provider.clone(),
+            wallet.clone(),
+            identity_key,
+            flashbots_enabled,
+            chain_id,
+        ).await?
+    );
+
+    // Parse bot address
+    let bot_address: ethers::types::Address = config.bot_address
+        .context("BOT_ADDRESS not set")?;
+
+    let (event_sender, event_receiver) = broadcast::channel(512);
     let mut set = JoinSet::new();
 
-    set.spawn(stream_new_blocks(eth_provider.clone(), event_sender.clone()));
+    set.spawn(stream_new_blocks(eth_ws_provider.clone(), event_sender.clone()));
     info!("✓ Block stream started");
 
-    set.spawn(stream_pending_transactions(eth_provider.clone(), event_sender.clone()));
+    set.spawn(stream_pending_transactions(eth_ws_provider.clone(), event_sender.clone()));
     info!("✓ Pending transaction stream started");
 
-    set.spawn(run_sandwich_strategy(eth_provider.clone(), event_sender.clone()));
+    set.spawn(run_sandwich_strategy(
+        eth_ws_provider.clone(),
+        eth_http_provider.clone(),
+        bundle_builder,
+        bot_address,
+        event_receiver
+    ));
     info!("✓ Sandwich strategy engine started\n");
 
     info!("====================================");
